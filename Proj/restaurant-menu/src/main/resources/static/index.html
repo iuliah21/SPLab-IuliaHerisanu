@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurant Menu Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <h1>Restaurant Menu Manager</h1>
+    <p>Organize and manage your restaurant menus</p>
+</header>
+
+<main>
+
+    <section>
+        <h2>Dashboard</h2>
+
+        <div id="summary" class="summary-grid"></div>
+    </section>
+
+    <section>
+
+        <div class="section-header">
+            <h2>Restaurant Structure</h2>
+
+            <button onclick="openForm('restaurant')">
+                + Add Restaurant
+            </button>
+        </div>
+
+        <div id="message" role="status"></div>
+
+        <div id="tree"></div>
+
+    </section>
+
+</main>
+
+<dialog id="formDialog">
+
+    <h2 id="formTitle"></h2>
+
+    <form id="elementForm">
+
+        <div id="formFields"></div>
+
+        <div class="form-actions">
+            <button type="button"
+                    class="secondary"
+                    onclick="closeForm()">
+                Cancel
+            </button>
+
+            <button type="submit">
+                Save
+            </button>
+        </div>
+
+    </form>
+
+</dialog>
+
+<footer>
+    Restaurant Menu Manager | Individual Project
+</footer>
+
+</body>
+</html>
