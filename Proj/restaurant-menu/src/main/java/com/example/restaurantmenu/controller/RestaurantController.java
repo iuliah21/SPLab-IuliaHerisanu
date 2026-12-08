@@ -10,6 +10,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api")
 public class RestaurantController {
@@ -30,6 +33,8 @@ public class RestaurantController {
         this.categoryRepository = categoryRepository;
         this.dishRepository = dishRepository;
     }
+
+    // ADD
 
     @PostMapping("/restaurants")
     @ResponseStatus(HttpStatus.CREATED)
@@ -108,5 +113,65 @@ public class RestaurantController {
         dish.setCategory(category);
 
         return dishRepository.save(dish);
+    }
+
+    // VIEW
+
+    @GetMapping("/restaurants")
+    public List<Restaurant> getRestaurants() {
+        return restaurantRepository.findAll();
+    }
+
+    @GetMapping("/restaurants/{id}/menus")
+    public List<Menu> getMenus(
+            @PathVariable("id") Long restaurantId) {
+
+        return menuRepository.findByRestaurantId(restaurantId);
+    }
+
+    @GetMapping("/menus/{id}/categories")
+    public List<Category> getCategories(
+            @PathVariable("id") Long menuId) {
+
+        return categoryRepository.findByMenuId(menuId);
+    }
+
+    @GetMapping("/categories/{id}/dishes")
+    public List<Dish> getDishes(
+            @PathVariable("id") Long categoryId) {
+
+        return dishRepository.findByCategoryId(categoryId);
+    }
+
+    // VIEW TREE STRUCTURE
+
+    @GetMapping("/tree")
+    public List<Map<String, Object>> getTree() {
+
+        return restaurantRepository.findAll().stream()
+                .map(restaurant -> Map.<String, Object>of(
+                        "id", restaurant.getId(),
+                        "name", restaurant.getName(),
+                        "address", restaurant.getAddress(),
+                        "menus", menuRepository
+                                .findByRestaurantId(restaurant.getId())
+                                .stream()
+                                .map(menu -> Map.<String, Object>of(
+                                        "id", menu.getId(),
+                                        "name", menu.getName(),
+                                        "categories", categoryRepository
+                                                .findByMenuId(menu.getId())
+                                                .stream()
+                                                .map(category -> Map.<String, Object>of(
+                                                        "id", category.getId(),
+                                                        "name", category.getName(),
+                                                        "dishes", dishRepository
+                                                                .findByCategoryId(category.getId())
+                                                ))
+                                                .toList()
+                                ))
+                                .toList()
+                ))
+                .toList();
     }
 }
