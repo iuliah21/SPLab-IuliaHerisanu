@@ -30,5 +30,12 @@ Fiecare preparat va conține următoarele informații:
 - HTML, CSS și JavaScript
 - Git și GitHub
 
-Aplicația va dispune de o interfață web simplă care va permite utilizatorului să gestioneze meniurile restaurantelor.
+Aplicația dispune de o interfață web simplă care va permite utilizatorului să gestioneze meniurile restaurantelor.
 
+**Rularea aplicației:**
+
+Se deschide proiectul `Proj/restaurant-menu` în IntelliJ IDEA și se rulează clasa `RestaurantMenuApplication.java`.
+
+Interfața web poate fi accesată în browser la adresa:
+
+http://localhost:8081/
